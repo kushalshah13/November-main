@@ -43,9 +43,11 @@ body::before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .bloom{
-  position:fixed; left:50%; top:50%; width:min(120vmin,980px); height:min(120vmin,980px); transform:translate(-50%,-50%);
-  opacity:.12; pointer-events:none; z-index:0;
+  --b:min(110vmin,900px,70vw,85vh);
+  position:fixed; right:calc(var(--b) * -0.38); top:calc(var(--b) * -0.38); width:var(--b); height:var(--b);
+  opacity:.14; pointer-events:none; z-index:0;
 }
+@media (max-width:600px){ .bloom{ --b:min(92vmin,66vw); right:calc(var(--b) * -0.5); top:calc(var(--b) * -0.5); } }
 .bloom path{fill:none;stroke:var(--white);stroke-width:1.4}
 main{
   position:relative; z-index:1; flex:1; display:flex; flex-direction:column;
